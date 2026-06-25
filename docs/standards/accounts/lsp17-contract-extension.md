@@ -12,13 +12,13 @@ description: LUKSO's LSP17 - Contract Extension for adding smart contract functi
 
 :::
 
-> **Goal:** Flexible way to enhance and evolve smart contracts over time // System of extensions
+> **Goal:** Route unsupported function selectors from an extendable contract to extension contracts.
 
-LSP17 revolutionizes smart contract flexibility and upgradeability on the LUKSO blockchain. At its core, LSP 17 introduces a dynamic mechanism for enhancing existing contracts post-deployment, utilizing two key components: Extendable Contracts and Extension Contracts. Extendable Contracts serve as the base, open to new functionalities, while Extension Contracts hold the additional features ready to be integrated.
+LSP17 defines a contract-extension pattern for contracts that need to gain new functions after deployment without changing the base contract address. The standard splits the system into an **extendable contract**, which owns the selector mapping and fallback logic, and one or more **extension contracts**, which provide the delegated functionality.
 
-The capability of LSP 17 lies in its forwarding strategy. Should an Extendable Contract receive a call for an undefined function, it smartly reroutes this to the appropriate Extension Contract. This routing is made possible through a specialized fallback function, ensuring that Extension Contracts can access the original call details, including the initiator and the transaction value, seamlessly appended to the calldata.
+If the extendable contract receives a call for a selector it does not implement natively, it forwards the call to the matching extension contract. The forwarded call preserves the original caller and `msg.value` by appending that context to the calldata.
 
-This standard not only boosts a contract's capability over time but also emphasizes modularity and reusability. By avoiding the redundant deployment of similar logic across multiple contracts, LSP 17 aims to reduce network congestion and optimize gas costs. It's a testament to LUKSO's commitment to sustainable and scalable blockchain development, ensuring that smart contracts can evolve alongside the ever-changing landscape of blockchain technology and user needs.
+The standard is intentionally narrow: it specifies the extension mechanism, not how the selector-to-extension mapping is stored or administered.
 
 ## Introduction
 
@@ -50,7 +50,7 @@ Thus, smart contract B has the ability **to support an unlimited number of funct
 
 As shown in the figure above, smart contract B **changed the extension** of the `execute(..)` function to a newer version, removed the `depositToken(..)` extension, and added new extension for `socialRecover(..)` function.
 
-This system of extensions allows for a smart contract to evolve and adapt to changes that may arise in the future. By implementing this system, smart contracts can become more versatile and capable of supporting a broader range of functionalities, even after deployment.
+This system of extensions allows a smart contract to evolve and adapt to changes that may arise in the future while keeping the base contract stable.
 
 ## Specification
 
@@ -82,11 +82,11 @@ For example, **_smart contract A & B_** are two independent contracts that imple
 
 ![Two contracts sharing the same LSP17 Extension](/img/standards/lsp17/ShareExtension.jpeg)
 
-This approach leads to fewer contracts being deployed on the blockchain with the same logic, resulting in less chain congestion and simplifying the development process by reusing already deployed and verified extension contracts.
+This approach reduces duplicate deployments of the same logic and lets multiple contracts point to the same verified extension code.
 
 ### Security Considerations
 
-As the extensions are called using the **CALL** opcode not **DELEGATECALL**, it' safe to assume that there is no risk of destroying the extendable smart contract through `selfdestruct`.
+As the extensions are called using the **CALL** opcode not **DELEGATECALL**, it is safe to assume that there is no risk of destroying the extendable smart contract through `selfdestruct`.
 
 However, it is important to be aware that **adding random contracts as extensions carelessly** can be problematic as the extensions will have the extendable contract as their caller (`msg.sender`), which can lead to impersonating the extendable contract in certain situations.
 

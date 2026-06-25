@@ -1,7 +1,7 @@
 ---
 sidebar_label: 'Introduction'
 sidebar_position: 1
-description: Introduction to LUKSO Universal Profiles, smart contract accounts with metadata, permissions, asset receiving, relay execution, and recovery patterns.
+description: Technical overview of LUKSO Universal Profiles and the standards that compose the account stack.
 ---
 
 # Universal Profiles
@@ -15,23 +15,19 @@ You can also browse the already deployed Universal Profiles on [universalprofile
 
 ## Introduction
 
-Building an identity on top of keys is almost impossible because keys are likely to be leaked or lost forever. Holding assets and building a reputation on these keys makes it worse. A better representation of identity would be with blockchain-based accounts.
+Universal Profiles are contract-based accounts built from composable standards. The core account contract is **[LSP0 - ERC725Account](./lsp0-erc725account.md)**, and it is extended by standards for permissions, notifications, extensions, ownership transfer, profile metadata, and call verification.
 
-Blockchain-based accounts can change the way of interacting on-chain, allowing the usage of multiple components together. Used in combination with a Controller (see **[LSP6 - Key Manager](../access-control/lsp6-key-manager.md)**), they could allow any entity to execute or set some data on your profile directly or via relay execution. Finally, developers could use contracts for social recovery if keys are lost. All these components together can enhance the blockchain experience.
+This page is an architecture overview for the account stack. For onboarding and migration flows, use the [Learn Section](../../learn/overview.mdx); this page stays on the standards layer.
 
 ## Wallet vs Universal Profile
 
 A wallet is usually a signing interface around one or more private keys. A Universal Profile is the smart contract account that represents the user, creator, organization, or application on-chain. The Universal Profile address can stay the same while controllers, permissions, metadata, and recovery flows change over time.
 
-This distinction matters for dApps:
+If you came here from a migration search, start with the pages that map ERC intent to LUKSO primitives:
 
-| Builder question                                     | Universal Profile pattern                                      |
-| ---------------------------------------------------- | -------------------------------------------------------------- |
-| Where does profile identity live?                    | LSP3 Profile Metadata stored through ERC725Y data keys.        |
-| How can multiple devices or apps have scoped access? | LSP6 Key Manager permissions and restrictions.                 |
-| How does a smart account receive assets safely?      | LSP1 Universal Receiver and Universal Receiver Delegate logic. |
-| How can users act without holding gas first?         | LSP25 relay execution through a Transaction Relay Service.     |
-| How can the account evolve without changing address? | LSP17 extensions and LSP20 call verification patterns.         |
+- [Migrate ERC20 to LSP7](../../learn/migrate/migrate-erc20-to-lsp7.md)
+- [Migrate ERC721 to LSP8](../../learn/migrate/migrate-erc721-to-lsp8.md)
+- [Choose between LSP7 or LSP8](../../learn/digital-assets/choose-lsp7-vs-lsp8.md)
 
 <div class="video-container">
 <iframe width="560" height="315" src="https://www.youtube.com/embed/rzYT1_p2Mqk?si=2HSFAcfHU8qnkelV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -43,7 +39,7 @@ The diagram below shows the standard architecture used by LUKSO for Universal Pr
 
 ![Universal Profile architecture](/img/standards/universal-profile-architecture.jpeg)
 
-The architecture is based on the combination of multiple standards and smart contracts to provide extensive and extensible functionality. This modularity allows for logic updates without altering the code of the main contract. This provides flexibility and facilitates the development and maintenance of this complex system, as changes or improvements can be made independently in each module without affecting others.
+The architecture combines several standards and contracts around one account address. That modularity lets each module evolve independently without changing the core account contract.
 
 ## Universal Profiles Standards
 
@@ -71,9 +67,9 @@ ERC725Y standardizes a mapping of data keys to data values in order to have the 
 
 [LSP2 - ERC725YJSONSchema](../../../standards/metadata/lsp2-json-schema) is the standard used by the LSPs to organize how the data should be represented as `bytes32 => bytes` data key / value pairs.
 
-The **[LSP0 - ERC725Account](./lsp0-erc725account.md)** standard represents a blockchain-based account that does not contain any metadata describing the account. It's important to standardize specific data keys to give the account a unique character and look like a typical **Web2 profile**.
+The **[LSP0 - ERC725Account](./lsp0-erc725account.md)** standard represents a blockchain-based account that does not contain any metadata describing the account. The profile-specific layer comes from standardized data keys rather than ad hoc contract fields.
 
-**[LSP3 - Profile Metadata](../metadata/lsp3-profile-metadata.md)** is a standard used to add profile information by setting its defined data keys in the account storage. The combination of these two standards forms a **Universal Profile**.
+**[LSP3 - Profile Metadata](../metadata/lsp3-profile-metadata.md)** is the standard used to add profile information by setting its defined data keys in the account storage. The combination of these two standards forms a **Universal Profile**.
 
 :::tip
 

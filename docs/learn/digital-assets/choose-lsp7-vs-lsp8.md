@@ -7,7 +7,12 @@ description: Discover whether LSP7 or LSP8 is best for your token, NFT, collecti
 
 # Choose between LSP7 or LSP8
 
-This page provides guidance on which standard and combination to choose for your project. Both LSP7 and LSP8 coupled with the `LSP4TokenType` data key allow to create NFT collections on LUKSO. From simple to more complex!
+This page is for greenfield projects that are still deciding which standard to use. If you are migrating an existing ERC20 or ERC721 collection, use the dedicated migration guides instead. Both LSP7 and LSP8 coupled with the `LSP4TokenType` data key allow to create NFT collections on LUKSO. From simple to more complex!
+
+## Migration paths
+
+- [Migrate ERC20 to LSP7](../migrate/migrate-erc20-to-lsp7.md)
+- [Migrate ERC721 to LSP8](../migrate/migrate-erc721-to-lsp8.md)
 
 ## Available Options
 

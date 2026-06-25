@@ -34,11 +34,13 @@ data={{
 <iframe width="560" height="315" src="https://www.youtube.com/embed/2WH1kI5iWJs?si=G8YNdmyL38us-2iP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-[LSP7DigitalAsset](../../standards/tokens/LSP7-Digital-Asset.md) is a new token standard that offers a wider range of functionality compared to [ERC20](https://eips.ethereum.org/EIPS/eip-20), as described in the [standard section](../../standards/tokens/LSP7-Digital-Asset.md). For migrating from ERC20 to LSP7, developers need to be aware of several key differences.
+[LSP7DigitalAsset](../../standards/tokens/LSP7-Digital-Asset.md) is a new token standard that offers a wider range of functionality compared to [ERC20](https://eips.ethereum.org/EIPS/eip-20), as described in the [standard section](../../standards/tokens/LSP7-Digital-Asset.md). This page is for teams migrating an existing ERC20 token, not for readers choosing a token standard from scratch.
 
 :::info Resources
 
-See the [contract overview](../../contracts/overview/Token/index.md#comparisons-with-erc20) page for the interface differences between ERC20 and LSP7.
+If you are still choosing between LSP7 and LSP8, start with [Choose between LSP7 or LSP8](../digital-assets/choose-lsp7-vs-lsp8.md).
+
+For the canonical reference, use the [LSP7 standard spec](../../standards/tokens/LSP7-Digital-Asset.md) and the [token contract overview](../../contracts/overview/Token/index.md#comparisons-with-erc20).
 
 :::
 

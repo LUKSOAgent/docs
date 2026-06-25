@@ -34,11 +34,13 @@ data={{
 <iframe width="560" height="315" src="https://www.youtube.com/embed/2WH1kI5iWJs?si=G8YNdmyL38us-2iP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-[LSP8IdentifiableDigitalAsset](../../standards/tokens/LSP8-Identifiable-Digital-Asset.md) is a new token standard that offers a wider range of functionality compared to [ERC721](https://eips.ethereum.org/EIPS/eip-721), as described in the [standard section](../../standards/tokens/LSP8-Identifiable-Digital-Asset.md). For migrating from ERC721 to LSP8, developers need to be aware of several key differences.
+[LSP8IdentifiableDigitalAsset](../../standards/tokens/LSP8-Identifiable-Digital-Asset.md) is a new token standard that offers a wider range of functionality compared to [ERC721](https://eips.ethereum.org/EIPS/eip-721), as described in the [standard section](../../standards/tokens/LSP8-Identifiable-Digital-Asset.md). This page is for teams migrating an existing ERC721 collection, not for readers choosing a token standard from scratch.
 
 :::info Resources
 
-See the [contract overview](../../contracts/overview/NFT/index.md#comparisons-with-erc721) page for the interface differences between ERC721 and LSP8.
+If you are still choosing between LSP7 and LSP8, start with [Choose between LSP7 or LSP8](../digital-assets/choose-lsp7-vs-lsp8.md).
+
+For the canonical reference, use the [LSP8 standard spec](../../standards/tokens/LSP8-Identifiable-Digital-Asset.md) and the [NFT contract overview](../../contracts/overview/NFT/index.md#comparisons-with-erc721).
 
 :::
 
